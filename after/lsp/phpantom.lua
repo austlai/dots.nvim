@@ -1,5 +1,5 @@
 return {
-  cmd = { '/home/alai/external-repos/phpantom_lsp/target/release/phpantom_lsp' },
+  cmd = { vim.fn.expand('~/external-repos/phpantom_lsp/target/release/phpantom_lsp') },
   filetypes = { 'php' },
   root_markers = { 'composer.json', '.git' },
   -- see lua/php_root.lua: keeps vendor/ buffers on the project root

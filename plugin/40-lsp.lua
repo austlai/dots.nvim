@@ -1,3 +1,6 @@
+-- neocursor needs Cursor's agent CLI, which only some machines have (not the Mac).
+local cursor = vim.fn.executable('cursor-agent') == 1
+
 vim.pack.add({
   'https://github.com/mason-org/mason.nvim',
   'https://github.com/neovim/nvim-lspconfig',
@@ -81,7 +84,7 @@ vim.lsp.enable({
   'taplo',
   'thriftls',
   'ty',
-  'basedpyright',
+  'ruff',
   'vtsls',
   'yamlls',
 })
@@ -132,7 +135,7 @@ vim.api.nvim_create_autocmd({ 'InsertEnter', 'CmdlineEnter' }, {
             score_offset = 80,
             async = true,
           },
-          neocursor = {
+          neocursor = cursor and {
             module = 'neocursor.blink',
             name = 'neocursor',
             -- synchronous: it only reads the suggestion neocursor already
@@ -141,9 +144,9 @@ vim.api.nvim_create_autocmd({ 'InsertEnter', 'CmdlineEnter' }, {
             -- above lsp's 80, so a Cursor suggestion takes the top row and owns
             -- <C-y>. Drop it below 80 if that starts getting in the way.
             score_offset = 100,
-          },
+          } or nil,
         },
-        default = { "neocursor", "lsp", "path", "snippets", "buffer" },
+        default = cursor and { "neocursor", "lsp", "path", "snippets", "buffer" } or { "lsp", "path", "snippets", "buffer" },
       },
       appearance = {
         nerd_font_variant = 'mono',
@@ -153,7 +156,7 @@ vim.api.nvim_create_autocmd({ 'InsertEnter', 'CmdlineEnter' }, {
     -- Not optional: blink only builds a provider once something asks it for
     -- completions, so neocursor.blink would stay unloaded until the menu opens
     -- — and opening the menu is the thing it exists to do.
-    require('neocursor.blink').setup()
+    if cursor then require('neocursor.blink').setup() end
   end,
 })
 
